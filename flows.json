@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tab-hello",
+    "type": "tab",
+    "label": "Hello",
+    "disabled": false
+  },
+  {
+    "id": "httpin-health",
+    "type": "http in",
+    "z": "tab-hello",
+    "name": "GET /api/healthz",
+    "url": "/api/healthz",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 140,
+    "y": 100,
+    "wires": [["fn-health"]]
+  },
+  {
+    "id": "fn-health",
+    "type": "function",
+    "z": "tab-hello",
+    "name": "payload",
+    "func": "msg.headers = Object.assign({}, msg.headers, { 'Content-Type': 'application/json' });\nmsg.payload = {status:'ok', time:new Date().toISOString()};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 360,
+    "y": 100,
+    "wires": [["httpresp"]]
+  },
+  {
+    "id": "httpresp",
+    "type": "http response",
+    "z": "tab-hello",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 540,
+    "y": 100,
+    "wires": []
+  }
+]
